@@ -8,7 +8,15 @@ O ícone é um robozinho: os olhos ficam verdes, amarelos a partir de 70% ou ver
 - **Apenas detectadas:** Gemini CLI, GitHub Copilot, Cursor e opencode.
 - A mesma assinatura usada no Windows e no WSL aparece em uma linha só.
 
-## Compilar e abrir
+## Instalar
+
+Baixe o [AIBar-Setup.exe](https://github.com/suethttps/AIbar/releases/latest/download/AIBar-Setup.exe) e abra. Funciona no Windows 10 e 11 (64 bits) e não precisa de administrador.
+
+O instalador não tem assinatura digital, então o Windows pode mostrar "O Windows protegeu o computador". Nesse caso, clique em **Mais informações** e em **Executar assim mesmo**.
+
+Para remover, use **Configurações > Aplicativos**.
+
+## Compilar pelo código
 
 Não precisa instalar nada: usa o compilador C# que já vem no Windows.
 
@@ -28,3 +36,7 @@ O app lê os logins que o Claude Code e o Codex já salvaram no computador e env
 - As consultas de uso não são documentadas oficialmente e podem mudar.
 - Só lê distros do WSL que já estão ligadas, para não iniciá-las sozinho.
 - Projeto independente, sem vínculo com a Anthropic ou a OpenAI.
+
+## Releases
+
+Cada mudança que chega na `main` (menos as que só mexem em `.md`) gera um instalador novo e uma release, pelo [GitHub Actions](.github/workflows/release.yml). Nos PRs, o instalador é criado e testado, mas não é publicado.
