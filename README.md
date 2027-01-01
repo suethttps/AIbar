@@ -2,6 +2,8 @@
 
 Ícone na bandeja do Windows que mostra os limites de uso das suas IAs. Passe o mouse por cima para ver a sessão de 5 horas, a semana e quando cada limite reinicia.
 
+O ícone é um robozinho: os olhos ficam verdes, amarelos a partir de 70% ou vermelhos a partir de 90%, conforme o limite mais gasto. Cinza significa que ainda não há dados.
+
 - **Com leitura de limite:** Claude (Claude Code) e ChatGPT (Codex CLI), no Windows e no WSL.
 - **Apenas detectadas:** Gemini CLI, GitHub Copilot, Cursor e opencode.
 - A mesma assinatura usada no Windows e no WSL aparece em uma linha só.
