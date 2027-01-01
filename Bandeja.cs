@@ -49,6 +49,35 @@ static class Tema
     }
 }
 
+// Cabeca de robo. A cor dos olhos e da antena segue a janela mais gasta entre todas as IAs.
+static class Robo
+{
+    public static Bitmap Desenhar(int n, double? pct, bool claro)
+    {
+        var bmp = new Bitmap(n, n);
+        using (var g = Graphics.FromImage(bmp))
+        using (var corpo = new SolidBrush(claro ? Color.FromArgb(30, 30, 30) : Color.White))
+        using (var luz = new SolidBrush(pct.HasValue ? Tema.Nivel(pct.Value, claro) : Color.Gray))
+        {
+            // Medidas numa grade de 16x16, encaixadas em pixels inteiros para ficar nitido.
+            Func<int, int, int, int, Rectangle> r = (x1, y1, x2, y2) => Rectangle.FromLTRB(P(x1, n), P(y1, n), P(x2, n), P(y2, n));
+            g.FillRectangle(luz, r(6, 0, 10, 2));     // ponta da antena
+            g.FillRectangle(corpo, r(7, 2, 9, 4));    // haste
+            g.FillRectangle(corpo, r(0, 7, 1, 12));   // orelhas
+            g.FillRectangle(corpo, r(15, 7, 16, 12));
+            g.FillRectangle(corpo, r(3, 4, 13, 15));  // cabeca com cantos chanfrados
+            g.FillRectangle(corpo, r(2, 5, 14, 14));
+            g.CompositingMode = CompositingMode.SourceCopy;
+            g.FillRectangle(Brushes.Transparent, r(4, 6, 12, 12)); // visor
+            g.FillRectangle(luz, r(5, 7, 7, 11));     // olhos
+            g.FillRectangle(luz, r(9, 7, 11, 11));
+        }
+        return bmp;
+    }
+    // A metade direita espelha a esquerda, para continuar simetrico em 125% e 150%.
+    static int P(int v, int n) { return v > 8 ? n - P(16 - v, n) : (int)Math.Round(v * n / 16.0, MidpointRounding.AwayFromZero); }
+}
+
 class Bandeja : ApplicationContext
 {
     const string ChaveRun = @"Software\Microsoft\Windows\CurrentVersion\Run";
@@ -133,25 +162,10 @@ class Bandeja : ApplicationContext
         painel.Hide(); vigia.Stop();
     }
 
-    // Numero = a janela mais gasta entre todas as IAs.
     void DesenharIcone()
     {
-        int n = SystemInformation.SmallIconSize.Width;
-        bool claro = Tema.Claro("SystemUsesLightTheme");
-        using (var bmp = new Bitmap(n, n))
-        using (var g = Graphics.FromImage(bmp))
+        using (var bmp = Robo.Desenhar(SystemInformation.SmallIconSize.Width, maior, Tema.Claro("SystemUsesLightTheme")))
         {
-            g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
-            string t = !maior.HasValue ? "–" : maior.Value >= 99.5 ? "!!" : Math.Round(maior.Value).ToString();
-            Color cor = maior.HasValue ? Tema.Nivel(maior.Value, claro) : Color.Gray;
-            int barra = Math.Max(2, n / 7);
-            using (var fonte = new Font("Segoe UI", n * 0.72f, FontStyle.Bold, GraphicsUnit.Pixel))
-            using (var b = new SolidBrush(claro ? Color.Black : Color.White))
-            using (var fmt = new StringFormat(StringFormat.GenericTypographic) { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
-                g.DrawString(t, fonte, b, new RectangleF(-4, -1, n + 8, n - barra), fmt);
-            using (var b = new SolidBrush(Color.FromArgb(110, 128, 128, 128))) g.FillRectangle(b, 0, n - barra, n, barra);
-            if (maior.HasValue)
-                using (var b = new SolidBrush(cor)) g.FillRectangle(b, 0, n - barra, Math.Max(1, (int)(n * Math.Min(100, maior.Value) / 100)), barra);
             IntPtr h = bmp.GetHicon();
             Icon antigo = icone.Icon;
             using (var temp = Icon.FromHandle(h)) icone.Icon = (Icon)temp.Clone();
