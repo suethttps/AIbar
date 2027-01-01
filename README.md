@@ -1,0 +1,28 @@
+# AIBar
+
+Ícone na bandeja do Windows que mostra os limites de uso das suas IAs. Passe o mouse por cima para ver a sessão de 5 horas, a semana e quando cada limite reinicia.
+
+- **Com leitura de limite:** Claude (Claude Code) e ChatGPT (Codex CLI), no Windows e no WSL.
+- **Apenas detectadas:** Gemini CLI, GitHub Copilot, Cursor e opencode.
+- A mesma assinatura usada no Windows e no WSL aparece em uma linha só.
+
+## Compilar e abrir
+
+Não precisa instalar nada: usa o compilador C# que já vem no Windows.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\compilar.ps1
+.\AIBar.exe
+```
+
+No Windows 11, arraste o ícone da setinha **^** para perto do relógio. O botão direito tem **Atualizar agora**, **Iniciar com o Windows** e **Sair**.
+
+## Privacidade
+
+O app lê os logins que o Claude Code e o Codex já salvaram no computador e envia cada token apenas ao próprio provedor (`api.anthropic.com` e `chatgpt.com`). Ele não grava nem renova tokens: se aparecer "login vencido", abra a ferramenta correspondente.
+
+## Limitações
+
+- As consultas de uso não são documentadas oficialmente e podem mudar.
+- Só lê distros do WSL que já estão ligadas, para não iniciá-las sozinho.
+- Projeto independente, sem vínculo com a Anthropic ou a OpenAI.
